@@ -26,6 +26,39 @@ const TOUR_ICON = {
   "the-courtyard": Trees,
 } as const;
 
+// These are editorial concepts generated for the site, not photographs of the
+// residence. The tour keeps the Airbnb photo count and link as the source of truth.
+const TOUR_CONCEPTS: Record<string, { src: string; alt: string }> = {
+  "entrance-exterior": {
+    src: "/images/hero/hero-sanctuary-desktop.webp",
+    alt: "Generated editorial concept of a warm limewash entry with a teak doorway and brass urn.",
+  },
+  "sun-room": {
+    src: "/images/spaces/sun-room-sunrise.webp",
+    alt: "Generated editorial concept of a low timber bed in golden morning light.",
+  },
+  "sky-room": {
+    src: "/images/spaces/sky-room-wide.webp",
+    alt: "Generated editorial concept of an airy bedroom with pale oak and sage linen.",
+  },
+  "the-lounge": {
+    src: "/images/spaces/lounge-concept.webp",
+    alt: "Generated editorial concept of a calm lounge with a warm linen sofa.",
+  },
+  "the-kitchen": {
+    src: "/images/spaces/kitchen-morning-table.webp",
+    alt: "Generated editorial concept of a breakfast table with stoneware and woven details.",
+  },
+  bathrooms: {
+    src: "/images/home/hospitality-details.webp",
+    alt: "Generated editorial concept of folded towels and a brass hospitality tray.",
+  },
+  "the-courtyard": {
+    src: "/images/home/evening-atmosphere.webp",
+    alt: "Generated editorial concept of a quiet, warmly lit courtyard inspired setting.",
+  },
+};
+
 export function PropertyPhotoTour({
   onSelectCategory,
 }: {
@@ -59,6 +92,7 @@ export function PropertyPhotoTour({
               (m) => m.classification === "actual-property",
             );
             const hasLocalPhotos = localPropertyPhotos.length > 0;
+            const concept = TOUR_CONCEPTS[stop.id];
 
             return (
               <li key={stop.id} className="gal-tour-card">
@@ -72,15 +106,19 @@ export function PropertyPhotoTour({
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   ) : (
-                    <div className="gal-tour-plate">
-                      <span className="gal-tour-plate-rule" aria-hidden="true" />
-                      <span className="gal-tour-plate-icon" aria-hidden="true">
-                        <Icon size={22} strokeWidth={1.2} />
-                      </span>
-                      <span className="gal-tour-plate-meta">
-                        {stop.airbnbPhotoCount} photos on Airbnb
-                      </span>
-                    </div>
+                    <>
+                      {concept ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="gal-tour-concept-img" src={concept.src} alt={concept.alt} loading="lazy" />
+                      ) : (
+                        <div className="gal-tour-plate">
+                          <span className="gal-tour-plate-rule" aria-hidden="true" />
+                          <span className="gal-tour-plate-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.2} /></span>
+                          <span className="gal-tour-plate-meta">{stop.airbnbPhotoCount} photos on Airbnb</span>
+                        </div>
+                      )}
+                      <span className="gal-tour-concept-label">AI-generated concept · not a residence photo</span>
+                    </>
                   )}
                 </div>
 

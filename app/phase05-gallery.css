@@ -349,6 +349,29 @@
 .gal-tour-media.tone-bath { background: linear-gradient(135deg, #ebe6e0, #d8cfc5); }
 .gal-tour-media.tone-courtyard { background: linear-gradient(135deg, #e4e6dc, #cfd5c3); }
 
+.gal-tour-concept-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gal-tour-concept-label {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 251, 246, 0.3);
+  background: rgba(35, 27, 23, 0.68);
+  color: #fffaf4;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
 .gal-tour-plate {
   position: relative;
   display: flex;
