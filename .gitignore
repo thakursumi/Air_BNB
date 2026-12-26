@@ -3,4 +3,11 @@ dist/
 .next/
 .open-next/
 .wrangler/
+.sites-runtime/
+.vinext/
+outputs/
+.env
+.env.*
+!.env.example
+.dev.vars
 *.tsbuildinfo

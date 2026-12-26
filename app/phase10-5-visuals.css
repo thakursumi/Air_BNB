@@ -1,0 +1,540 @@
+/*
+ * Manishree Residency — Phase 10.5 Complete Visual Asset Transformation Styles
+ * Adds art-directed hero <picture> sizing, refined editorial concept badges,
+ * dusk closing backdrops, lifestyle triptych, Lucknow thumbnails, story trio,
+ * culture note imagery and Contact hero editorial framing.
+ * Uses strictly Phase 01 design tokens from app/tokens.css.
+ */
+
+/* ---- 1. Art-Directed Responsive Hero (<picture>) ---- */
+.cinematic-hero-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cinematic-hero-img-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- 2. Subtle Editorial Concept Badge (Transparency without Clutter) ---- */
+.mr-concept-badge {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 251, 246, 0.42);
+  background: rgba(28, 19, 16, 0.62);
+  backdrop-filter: blur(6px);
+  color: var(--mr-cream);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ---- 3. Homepage Spaces Bento Imagery ---- */
+.space-bento-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(22, 15, 13, 0.72) 0%, rgba(22, 15, 13, 0.12) 48%, rgba(22, 15, 13, 0.16) 100%);
+  pointer-events: none;
+}
+
+.space-bento-media-note {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  color: rgba(255, 251, 246, 0.92);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+/* ---- 4. Homepage Experiences Lifestyle Triptych ---- */
+.experience-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.experience-photo-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-cream);
+  overflow: hidden;
+}
+
+.experience-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--mr-border-subtle);
+}
+
+.experience-photo-card:hover .experience-photo-frame img {
+  transform: scale(1.035);
+}
+
+.experience-photo-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 18px;
+}
+
+.experience-photo-card figcaption span {
+  color: var(--mr-terracotta-deep);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.experience-photo-card figcaption strong {
+  color: var(--mr-espresso);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.experience-photo-card figcaption small {
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* ---- 5. Homepage Lucknow Row Thumbnails ---- */
+.lucknow-row {
+  grid-template-columns: 72px minmax(0, 1fr) 20px !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.lucknow-row-thumb {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid rgba(44, 31, 27, 0.16);
+  background: var(--mr-ivory-deep);
+}
+
+.lucknow-row-icon.is-plate {
+  display: inline-flex;
+  width: 72px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  border: 1px solid rgba(44, 31, 27, 0.16);
+  background: rgba(255, 251, 246, 0.55);
+}
+
+/* ---- 6. Dusk Lantern Closing Banner (Shared Across Pages) ---- */
+.home-closing,
+.gal-closing {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-closing-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 58%;
+}
+
+.home-closing-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(24, 16, 13, 0.88) 0%, rgba(24, 16, 13, 0.72) 55%, rgba(24, 16, 13, 0.42) 100%),
+    linear-gradient(180deg, rgba(24, 16, 13, 0.46) 0%, rgba(24, 16, 13, 0.34) 50%, rgba(24, 16, 13, 0.62) 100%) !important;
+  pointer-events: none;
+}
+
+.home-closing-inner,
+.gal-closing-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.home-closing-frame,
+.gal-closing-frame {
+  background: rgba(24, 16, 13, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.home-closing-credit {
+  margin: 14px 0 0;
+  color: rgba(255, 251, 246, 0.64);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+}
+
+/* ---- 7. /the-stay Showcase & 5-Space Editorial Walkthrough ---- */
+.stay-showcase-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(22, 15, 13, 0.86) 0%, rgba(22, 15, 13, 0.22) 52%, rgba(22, 15, 13, 0.14) 100%);
+  pointer-events: none;
+}
+
+.stay-showcase-overlay-meta {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 12px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--mr-cream);
+  pointer-events: none;
+}
+
+.stay-showcase-overlay-cat {
+  color: var(--mr-peach-soft);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stay-showcase-overlay-meta strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.stay-showcase-tile.is-featured .stay-showcase-overlay-meta strong {
+  font-size: 30px;
+}
+
+.stay-showcase-overlay-meta small {
+  color: rgba(255, 251, 246, 0.86);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.stay-space-media {
+  position: relative;
+  min-height: 280px;
+}
+
+.stay-space-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(22, 15, 13, 0.82) 0%, rgba(22, 15, 13, 0.1) 46%, rgba(22, 15, 13, 0.12) 100%);
+  pointer-events: none;
+}
+
+.stay-space-overlay-bar {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  color: rgba(255, 251, 246, 0.92);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+}
+
+.stay-space-overlay-cap {
+  flex: 1 1 180px;
+  line-height: 1.3;
+}
+
+.stay-space-overlay-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mr-peach-soft);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.stay-space-overlay-link:hover {
+  color: #fff;
+}
+
+/* ---- 8. /our-story Craft & Hospitality Trio ---- */
+.story-v2-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.story-v2-trio-card {
+  margin: 0;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-cream);
+  overflow: hidden;
+}
+
+.story-v2-trio-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--mr-border-subtle);
+}
+
+.story-v2-trio-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 15px 18px;
+}
+
+.story-v2-trio-card figcaption strong {
+  color: var(--mr-espresso);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.story-v2-trio-card figcaption span {
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ---- 9. /explore-lucknow Culture Note Photography ---- */
+.dest-culture-card.is-photo {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dest-culture-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--mr-border-subtle);
+}
+
+.dest-culture-credit {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5px 10px;
+  background: rgba(24, 16, 13, 0.72);
+  color: var(--mr-cream);
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.dest-culture-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* ---- 10. /contact Hero & Closing Banner ---- */
+.contact-hero-v2 {
+  padding-top: clamp(44px, 6.5vw, 84px);
+  padding-bottom: clamp(42px, 5.5vw, 68px);
+  border-bottom: 1px solid var(--mr-border);
+}
+
+.contact-hero-v2-grid {
+  display: grid;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.contact-heading-v2 h1 {
+  margin: 14px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 4.9rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.contact-heading-v2 h1 em {
+  color: var(--mr-terracotta);
+  font-style: italic;
+}
+
+.contact-heading-v2 > p:last-child {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--mr-ink-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.contact-hero-figure {
+  margin: 0;
+}
+
+.contact-hero-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-champagne);
+}
+
+.contact-hero-figure figcaption {
+  margin-top: 8px;
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.contact-book.has-bg {
+  position: relative;
+  overflow: hidden;
+  background: var(--mr-espresso);
+  color: var(--mr-cream);
+}
+
+.contact-book-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.eyebrow.is-light-eyebrow {
+  color: var(--mr-peach-soft);
+}
+
+.contact-book.has-bg h2 {
+  color: var(--mr-cream);
+}
+
+.contact-book.has-bg h2 em {
+  color: var(--mr-peach);
+}
+
+.contact-book-note {
+  margin: 4px 0 0;
+  color: rgba(255, 251, 246, 0.72);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+/* ---- 11. Balanced Gallery Grid (Exact Full Rows, Zero Orphan Gaps) ---- */
+.gal-card.is-editorial {
+  grid-column: span 4;
+  height: 360px;
+}
+
+.gal-card.is-panorama {
+  grid-column: span 12;
+  height: clamp(280px, 34vw, 440px);
+}
+
+@media (max-width: 1024px) {
+  .gal-card.is-editorial {
+    grid-column: span 6;
+    height: 340px;
+  }
+}
+
+@media (max-width: 680px) {
+  .gal-card.is-editorial,
+  .gal-card.is-panorama {
+    grid-column: span 12;
+    height: 290px;
+  }
+}
+
+/* Tighter gallery card caption legibility on compact heights */
+.gal-card-meta small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .experience-triptych,
+  .story-v2-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-hero-v2-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .experience-triptych,
+  .story-v2-trio {
+    grid-template-columns: 1fr;
+  }
+  .lucknow-row {
+    grid-template-columns: 60px minmax(0, 1fr) 18px !important;
+    gap: 12px !important;
+  }
+  .lucknow-row-thumb,
+  .lucknow-row-icon.is-plate {
+    width: 60px;
+    height: 46px;
+  }
+  .stay-showcase-tile.is-featured .stay-showcase-overlay-meta strong {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-photo-card:hover .experience-photo-frame img {
+    transform: none !important;
+  }
+}

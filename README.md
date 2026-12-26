@@ -37,7 +37,7 @@ The local image library contains clearly labeled generated atmosphere images and
 Before launch, the owner should:
 
 1. Supply owner-approved high-resolution photographs of The Sun Room, The Sky Room, The Lounge, The Kitchen and The Courtyard, confirm reuse permission, and map each photo to its real space. Until then, the public website is not ready for a photography-complete commercial launch; generated imagery is explicitly illustrative.
-2. Supply the authorized high-resolution logo. The current seal and wordmark are typographic fallbacks, not a recreation of the original handwritten logo.
+2. Supply the authorized high-resolution logo (minimum 512 × 512 PNG or SVG). The current file (`public/images/brand/manishree-logo.png`) is a 100 × 100 PNG profile export, which appears soft on high-DPI displays and in social previews.
 3. Provide a verified enquiry recipient and sender identity, then configure the email secrets.
 4. Review the guest-facing terms and privacy information and confirm current house rules, accessibility, amenities and stay details.
 5. If moving to a custom domain, update SITE_URL in lib/site-data.ts and verify the canonical metadata. The current hosted domain is public and robots.txt allows indexing; verify the domain in Google Search Console and submit /sitemap.xml when ready.

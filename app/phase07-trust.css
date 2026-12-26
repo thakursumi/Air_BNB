@@ -1,0 +1,332 @@
+/*
+ * Manishree Residency — Phase 07 Trust, Reviews, Host & Amenities Styles
+ * Quiet-luxury editorial presentation — zero oversized quotes, fake badges,
+ * or distracting animations.
+ */
+
+/* ---- Verification & Honesty Disclosures ---- */
+.trust-reviews-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.trust-honesty-note {
+  max-width: 74ch;
+  margin: 22px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid rgba(244, 214, 194, 0.55);
+  color: rgba(255, 251, 246, 0.9);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.trust-tags-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin-bottom: 14px;
+}
+
+.trust-tags-header .home-reviews-sublabel {
+  margin: 0;
+}
+
+.trust-tags-caption {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(255, 251, 246, 0.82);
+}
+
+/* ---- Reusable Guest Review Card (activates with approved quotes) ---- */
+.trust-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.trust-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--mr-border);
+}
+
+.trust-review-card.is-dark {
+  border-color: rgba(255, 251, 246, 0.24);
+  background: rgba(255, 251, 246, 0.06);
+  color: var(--mr-cream);
+}
+
+.trust-review-card.is-light {
+  border-color: var(--mr-border);
+  background: var(--mr-ivory);
+  color: var(--mr-espresso);
+}
+
+.trust-review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trust-review-avatar {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.trust-review-author {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.trust-review-author strong {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.trust-review-author span {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+
+.trust-review-rating {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.trust-review-quote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+
+.trust-review-quote p {
+  margin: 0;
+}
+
+.trust-review-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 251, 246, 0.16);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+}
+
+.trust-review-card.is-light .trust-review-foot {
+  border-top-color: var(--mr-border-subtle);
+}
+
+.trust-review-expand {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trust-review-cat {
+  opacity: 0.78;
+}
+
+.trust-review-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Explorer Dialog Search & Filters ---- */
+.trust-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mr-border-strong);
+  background: var(--mr-paper);
+  color: var(--mr-ink-muted);
+}
+
+.trust-search-field:focus-within {
+  outline: 2px solid var(--mr-focus-ring);
+  outline-offset: 2px;
+}
+
+.trust-search-field input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--mr-espresso);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+}
+
+.trust-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trust-filter-chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--mr-border);
+  background: transparent;
+  color: var(--mr-ink-secondary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.trust-filter-chip.is-active {
+  border-color: var(--mr-espresso);
+  background: var(--mr-espresso);
+  color: var(--mr-cream);
+}
+
+.trust-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+}
+
+/* ---- Host Photo Frame (activates when owner supplies portrait) ---- */
+.home-host-portrait {
+  position: relative;
+  width: clamp(190px, 20vw, 260px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--mr-border-strong);
+  background: var(--mr-cream);
+}
+
+.home-host-limitations {
+  max-width: 58ch;
+  margin: 10px 0 0;
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* ---- Our Story upgraded host stats (sits inside dark espresso .host-profile-section) ---- */
+.story-host-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  max-width: 480px;
+  margin: 22px 0 18px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 251, 246, 0.22);
+  border-bottom: 1px solid rgba(255, 251, 246, 0.22);
+}
+
+.story-host-stats dt {
+  color: var(--mr-peach-soft);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.story-host-stats dd {
+  margin: 4px 0 0;
+  color: var(--mr-cream);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.host-profile-copy .home-host-caretaker {
+  color: rgba(255, 251, 246, 0.86);
+}
+
+.host-profile-copy .home-host-limitations {
+  color: rgba(255, 251, 246, 0.72);
+}
+
+/* ---- Amenities Modal Footer Enquiry Link ---- */
+.stay-amenities-footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-ivory);
+}
+
+.stay-amenities-footer-cta p {
+  margin: 0;
+  color: var(--mr-ink-secondary);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Responsive grid guards */
+@media (max-width: 900px) {
+  .trust-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .trust-review-grid,
+  .story-host-stats {
+    grid-template-columns: 1fr;
+  }
+  .trust-reviews-actions .home-cta-outline-light {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-filter-chip,
+  .trust-review-expand {
+    transition: none !important;
+  }
+}

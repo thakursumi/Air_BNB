@@ -1,0 +1,27 @@
+# 08 — 12-Phase Development Roadmap
+
+Phase 01 establishes the audit baseline, benchmarks, architecture, WCAG-verified design system, reusable component foundations, and critical foundational fixes. Phases 02–12 execute systematically without breaking working functionality.
+
+| Phase | Title | Scope & Key Deliverables | Entry Dependency | Status |
+| --- | --- | --- | --- | --- |
+| **01** | **Audit, Benchmarking, Architecture & Design System** | Complete codebase/asset/WCAG audit, market & component benchmarks, `app/tokens.css`, `components/system/*`, critical contrast/hydration/security/404 fixes, all 9 `docs/*.md` deliverables | — | **Complete** |
+| **02** | **Header, Cinematic Hero & Above-the-Fold Experience** | Transparent→solid 6-link header, Radix `Sheet` mobile drawer, full-bleed hero + slider architecture, `PropertyHighlights`, `react-day-picker` v10 `BookingBar`, `linen-mood-hero.webp` | Phase 01 | **Complete** |
+| **03** | **Complete Homepage Redesign & Scroll Experience** | 16-section editorial homepage (`HomeIntro`, `HomeSpaces` bento, `HomeGalleryPreview`, `HomeAmenities` 8-tab matrix, `HomeExperiences`, `HomeReviews` sub-ratings, `HomeHost`, `HomeLucknow`, `HomeLocation`, `HomeFaq` Radix Accordion, `HomeClosing`, refined `SiteFooter`, `ScrollReveal`) | Phase 02 | **Complete** |
+| **04** | **The Stay & Five Spaces Deep-Dive Page** | Complete 17-section `/the-stay` redesign: compact hero, `1+4`/Embla showcase, sticky subnav, sleeping arrangements, 5 alternating spaces, 11-group amenities Dialog/Sheet, accessibility, 12-row house rules, sticky desktop booking card, smart mobile sticky CTA | Phase 03 | **Complete** |
+| **05** | **Premium Gallery, Photography Architecture & Lightbox** | Centralized `lib/media-library.ts`, populated-only filters, `?category=&photo=` deep links, 12-col editorial grid, fullscreen lightbox (zoom/pinch/pan/thumbnails/fullscreen/retry), 7-stop Photo Tour (`54` Airbnb counts), `VirtualTourSlot` adapter | Phase 04 | **Complete (architecture; awaiting owner photos)** |
+| **06** | **Booking Experience, Calendar & Conversion Flow** | Centralized `lib/booking.ts` (IST `Asia/Kolkata`), `BookingProvider` (`sessionStorage` draft + delegated `[data-booking-cta]`), shared `BookingDateRangePicker`/`GuestSelector`/`Summary`/`Button`/`Validation`, single global `<MobileBookingBar />` + `<MobileBookingDrawer />`, `/contact` prefill, 7/7 unit tests, `docs/24`–`28` | Phase 05 | **Complete** |
+| **07** | **Guest Trust, Reviews, Host & Amenities Architecture** | Centralized `lib/trust.ts` (`TRUST_RATING`, `HOST_PROFILE`, derived `65`-item amenity stats, schema-clean `buildLodgingJsonLd`), `GuestReviewCard` + conditional `ReviewsExplorerDialog`, WAI-ARIA keyboard amenity tabs, accessible `role="meter"` scores, upgraded `/our-story` host section, `5/5` trust tests, `docs/29`–`33` | Phases 02–06 | **Complete** |
+| **08** | **Our Story & Explore Lucknow Experience** | Centralized `lib/destinations.ts` (`19` verified public entries, `4` flexible itineraries, `3` culture notes, `4` transit hubs), redesigned `/our-story` & `/explore-lucknow`, WAI-ARIA keyboard explorer, click-to-load privacy-safe Google Maps embed, `5/5` destination tests, `docs/34`–`39` | Phases 01–07 | **Complete** |
+| **09** | **Contact, Enquiry Backend, Footer & Policies** | Hardened `lib/enquiry.ts` + `POST /api/enquiries`, `.env.example`, redesigned `/contact` & inline-validated `EnquiryForm`, 4-column `SiteFooter`, aligned `/privacy` & `/terms`, `5/5` unit + `11/11` live HTTP tests, `docs/40`–`47` | Owner email creds (`RESEND_API_KEY`, etc.) | **Complete (code; live send awaits creds)** |
+| **10** | **Responsive Experience, Accessibility & Cross-Browser** | Resolved `R10-01`–`R10-10` (`320px` overflow, Skip Link Tab #1, `10px`→`11–13.5px` Contact/Footer, `18px` checkbox, `1024px` 5-col Highlights, inline footer arrow, `:focus-within` ring), Chromium sweep `320–2560px` + landscape `844×390`, `docs/48`–`53` | Phase 09 | **Complete (Chromium; non-Chromium/real devices untested)** |
+| **11** | **SEO, Structured Data, Security Upgrades & CWV Tuning** | Align Node >= 22.13 / security upgrades (`ISS-003`/`004`), unify canonical `SITE_URL` (`ISS-015`), standardize `rel="noopener noreferrer"`, replace SVG social card (`ISS-008`), final metadata/sitemap/CWV audit | Phase 10 | Ready next |
+| **12** | **Production Readiness Audit & Launch Sign-Off** | Full regression matrix across all routes, real-device mobile QA (iOS Safari + Android Chrome), legal/privacy owner sign-off, Search Console sitemap check, deployment verification & rollback plan | Phase 11 + owner sign-off | Planned |
+
+---
+
+## Key Gating Decisions for Owner Before Phase 02–05
+
+1. **Deployment target & canonical domain:** Choose between Vercel (`airbnb-lime-one.vercel.app`), OpenAI Sites (`*.chatgpt.site`), or custom domain (recommended).
+2. **Original property photography & high-resolution logo:** Supply shot list from [05_PROPERTY_ASSET_REQUIREMENTS.md](file:///Users/sumitthakur/Documents/property25/Air_BNB/docs/05_PROPERTY_ASSET_REQUIREMENTS.md) before commercial launch.
+3. **Node runtime alignment:** Confirm Node `>= 22.13` in local/CI environments if keeping Vinext/Cloudflare build path; otherwise standardize cleanly on Next.js + Vercel.
+4. **Property facts verification:** Re-verify nightly listing details, bed sizes, bathroom split, check-in/out times, and house rules.

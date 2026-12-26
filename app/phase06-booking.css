@@ -1,0 +1,230 @@
+/*
+ * Manishree Residency — Phase 06 Unified Booking Components Styles
+ * Shared styling for GuestSelector, BookingSummary, BookingButton,
+ * inline enquiry links, and mobile sticky reservation bar refinement.
+ */
+
+.bk-guests {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bk-guests.is-compact {
+  gap: 6px;
+}
+
+.bk-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mr-terracotta-deep);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bk-guest-max {
+  margin-left: auto;
+  color: var(--mr-ink-muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.bk-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bk-step-btn {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mr-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mr-espresso);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.bk-step-btn:hover:not(:disabled) {
+  border-color: var(--mr-terracotta-deep);
+  background: var(--mr-espresso);
+  color: var(--mr-cream);
+}
+
+.bk-step-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.bk-guest-value {
+  min-width: 74px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mr-espresso);
+}
+
+.bk-guest-hint {
+  margin: 0;
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ---- Booking Summary ---- */
+.bk-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 15px;
+  border: 1px solid var(--mr-border-subtle);
+  background: var(--mr-ivory);
+}
+
+.bk-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+}
+
+.bk-summary-row span {
+  color: var(--mr-ink-muted);
+}
+
+.bk-summary-row strong {
+  color: var(--mr-espresso);
+  font-weight: 600;
+  text-align: right;
+}
+
+.bk-summary-note {
+  margin: 6px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--mr-border-subtle);
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* ---- Unified Booking Button ---- */
+.bk-submit-btn {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  background: var(--mr-espresso);
+  color: var(--mr-cream);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.bk-submit-btn:hover {
+  background: var(--mr-terracotta-deep);
+}
+
+.bk-submit-btn.is-terracotta {
+  background: var(--mr-terracotta-deep);
+  color: #fffaf5;
+}
+
+.bk-submit-btn.is-terracotta:hover {
+  background: var(--mr-espresso);
+}
+
+.bk-submit-btn.is-light {
+  background: var(--mr-cream);
+  color: var(--mr-espresso);
+}
+
+.bk-submit-btn.is-light:hover {
+  background: var(--mr-terracotta-deep);
+  color: #fffaf5;
+}
+
+/* ---- Enquiry alternative links ---- */
+.bk-inline-enquiry {
+  color: var(--mr-terracotta-deep);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bk-inline-enquiry:hover {
+  color: var(--mr-espresso);
+}
+
+.bk-card-enquiry-link {
+  display: inline-flex;
+  min-height: 40px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--mr-border);
+  background: transparent;
+  color: var(--mr-espresso);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.bk-card-enquiry-link:hover {
+  border-color: var(--mr-terracotta-deep);
+  color: var(--mr-terracotta-deep);
+}
+
+/* Make mobile sticky bar button clickable button-element cleanly */
+button.stay-mobile-bar-btn {
+  border: 0;
+  cursor: pointer;
+}
+
+/* Calendar today indicator (accessible hairline ring without implying availability) */
+.bk-calendar [data-today="true"]:not([data-selected="true"]) {
+  outline: 1px solid var(--mr-terracotta);
+  outline-offset: -2px;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--mr-espresso) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-step-btn,
+  .bk-submit-btn,
+  .bk-card-enquiry-link {
+    transition: none !important;
+  }
+}

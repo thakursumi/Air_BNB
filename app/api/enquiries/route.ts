@@ -1,126 +1,252 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { getPropertyTodayIso } from "@/lib/booking";
+import {
+  ENQUIRY_MAX_BODY_BYTES,
+  buildGuestAckEmail,
+  buildHostEnquiryEmail,
+  computeSubmissionSignature,
+  generateEnquiryRef,
+  validateEnquiryPayload,
+} from "@/lib/enquiry";
 
 export const runtime = "edge";
 
-const enquirySchema = z.object({
-  name: z.string().trim().min(2).max(100).regex(/^[^\u0000-\u001F\u007F]+$/),
-  email: z.string().trim().email().max(254),
-  phone: z.string().trim().min(7).max(24).regex(/^[+]?[\d\s().-]+$/),
-  checkIn: z.string().optional().default(""),
-  checkOut: z.string().optional().default(""),
-  guests: z.number().int().min(1).max(6),
-  message: z.string().trim().max(1200).optional().default(""),
-  consent: z.literal(true),
-  website: z.string().max(200).optional().default(""),
-});
-
 type RateRecord = { count: number; resetAt: number };
 const requestCounts = new Map<string, RateRecord>();
+const recentSignatures = new Map<string, number>();
+
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 5;
+const DUPLICATE_TTL_MS = 2 * 60 * 1000;
 
-function json(message: string, status: number) {
-  return NextResponse.json({ message }, { status, headers: { "Cache-Control": "no-store" } });
+function jsonResponse(
+  payload: Record<string, unknown>,
+  status: number,
+) {
+  return NextResponse.json(payload, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
-function validDate(value: string) {
-  if (!value) return true;
-  const date = new Date(value + "T00:00:00.000Z");
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+function pruneMap<T>(map: Map<string, T>, shouldDelete: (value: T) => boolean, limit = 5000) {
+  if (map.size <= limit) return;
+  for (const [key, value] of map) {
+    if (shouldDelete(value)) map.delete(key);
+  }
 }
 
 export async function POST(request: NextRequest) {
+  // Same-origin / forwarded-origin integrity check (CSRF hardening)
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return json("This request could not be accepted.", 403);
+  const requestOrigin = new URL(request.url).origin;
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const forwardedProto =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https";
+  const expectedForwardedOrigin = forwardedHost
+    ? `${forwardedProto}://${forwardedHost}`
+    : null;
+  if (origin && origin !== requestOrigin && origin !== expectedForwardedOrigin) {
+    return jsonResponse(
+      { ok: false, code: "forbidden_origin", message: "This request could not be accepted." },
+      403,
+    );
+  }
 
   let body: unknown;
   try {
     const rawBody = await request.text();
-    if (rawBody.length > 16000) return json("Your message is too long.", 413);
+    if (rawBody.length > ENQUIRY_MAX_BODY_BYTES) {
+      return jsonResponse(
+        { ok: false, code: "payload_too_large", message: "Your message is too long." },
+        413,
+      );
+    }
     body = JSON.parse(rawBody);
   } catch {
-    return json("Please send a valid enquiry.", 400);
+    return jsonResponse(
+      { ok: false, code: "invalid_json", message: "Please send a valid enquiry." },
+      400,
+    );
   }
 
-  const parsed = enquirySchema.safeParse(body);
-  if (!parsed.success) return json("Please review the required fields and try again.", 400);
-  const enquiry = parsed.data;
-
-  if (enquiry.checkIn && enquiry.checkOut && enquiry.checkOut <= enquiry.checkIn) {
-    return json("Choose a check-out date after check-in.", 400);
+  const todayIso = getPropertyTodayIso();
+  const outcome = validateEnquiryPayload(body, todayIso);
+  if (!outcome.ok || !outcome.data) {
+    return jsonResponse(
+      {
+        ok: false,
+        code: "validation_error",
+        message: outcome.error ?? "Please review the required fields and try again.",
+        fieldErrors: outcome.fieldErrors,
+      },
+      400,
+    );
   }
-  if (!validDate(enquiry.checkIn) || !validDate(enquiry.checkOut)) {
-    return json("Please choose valid dates.", 400);
-  }
-  const today = new Date().toISOString().slice(0, 10);
-  if ((enquiry.checkIn && enquiry.checkIn < today) || (enquiry.checkOut && enquiry.checkOut < today)) {
-    return json("Dates must be today or later.", 400);
+  const enquiry = outcome.data;
+
+  // Filled honeypot is accepted silently so automated spam does not learn the filter.
+  if (enquiry.website) {
+    return jsonResponse({ ok: true, code: "accepted" }, 202);
   }
 
-  // A filled honeypot is silently accepted so automated spam does not learn the filter.
-  if (enquiry.website) return NextResponse.json({ ok: true }, { status: 202, headers: { "Cache-Control": "no-store" } });
-
-  const forwarded = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
-  const key = forwarded.split(",")[0].trim().slice(0, 64);
   const now = Date.now();
-  const current = requestCounts.get(key);
-  if (current && now > current.resetAt) requestCounts.delete(key);
-  if (requestCounts.size > 5000) {
-    for (const [ip, record] of requestCounts) {
-      if (now > record.resetAt) requestCounts.delete(ip);
-    }
-  }
-  const active = requestCounts.get(key);
-  if (active && active.count >= MAX_REQUESTS) return json("Please wait before sending another enquiry.", 429);
-  requestCounts.set(key, active
-    ? { count: active.count + 1, resetAt: active.resetAt }
-    : { count: 1, resetAt: now + WINDOW_MS });
 
+  // Best-effort per-isolate rate limiting (note: non-distributed on serverless isolates)
+  const forwarded =
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for") ||
+    "unknown";
+  const ipKey = forwarded.split(",")[0].trim().slice(0, 64);
+  pruneMap(requestCounts, (rec) => now > rec.resetAt);
+  const existingRate = requestCounts.get(ipKey);
+  if (existingRate && now > existingRate.resetAt) {
+    requestCounts.delete(ipKey);
+  }
+  const activeRate = requestCounts.get(ipKey);
+  if (activeRate && activeRate.count >= MAX_REQUESTS) {
+    return jsonResponse(
+      {
+        ok: false,
+        code: "rate_limited",
+        message: "Please wait a few minutes before sending another enquiry.",
+      },
+      429,
+    );
+  }
+
+  // Best-effort duplicate-submission guard (2-minute TTL within isolate)
+  pruneMap(recentSignatures, (expiresAt) => now > expiresAt);
+  const signature = computeSubmissionSignature(enquiry);
+  const sigExpiry = recentSignatures.get(signature);
+  if (sigExpiry && now < sigExpiry) {
+    return jsonResponse(
+      {
+        ok: false,
+        code: "duplicate_submission",
+        message:
+          "This enquiry was just received. Please wait a couple of minutes before resubmitting.",
+      },
+      409,
+    );
+  }
+
+  // Check server-only email provider configuration BEFORE claiming acceptance
   const apiKey = process.env.RESEND_API_KEY;
   const recipient = process.env.ENQUIRY_TO_EMAIL;
   const sender = process.env.ENQUIRY_FROM_EMAIL;
   if (!apiKey || !recipient || !sender) {
-    return json("Enquiry email is not configured yet. Please book or message the host on Airbnb.", 503);
+    console.info("[enquiries] provider_unconfigured", { status: 503 });
+    return jsonResponse(
+      {
+        ok: false,
+        code: "provider_unconfigured",
+        message:
+          "Enquiry email delivery is not configured yet. Please book or message the host directly on Airbnb.",
+      },
+      503,
+    );
   }
 
-  const stayDates = enquiry.checkIn || enquiry.checkOut
-    ? "Requested dates: " + (enquiry.checkIn || "not specified") + " to " + (enquiry.checkOut || "not specified")
-    : "Requested dates: not specified";
-  const message = [
-    "New Manishree Residency website enquiry",
-    "",
-    "Name: " + enquiry.name,
-    "Email: " + enquiry.email,
-    "Phone: " + enquiry.phone,
-    stayDates,
-    "Guests: " + enquiry.guests,
-    "",
-    "Message:",
-    enquiry.message || "(none)",
-  ].join("\n");
+  // Count attempt against rate limit only when proceeding to provider delivery
+  requestCounts.set(
+    ipKey,
+    activeRate
+      ? { count: activeRate.count + 1, resetAt: activeRate.resetAt }
+      : { count: 1, resetAt: now + WINDOW_MS },
+  );
+
+  const referenceId = generateEnquiryRef(new Date(now));
+  const hostEmail = buildHostEnquiryEmail(enquiry, referenceId, new Date(now).toISOString());
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const providerRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: "Bearer " + apiKey,
+        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         from: sender,
         to: [recipient],
         reply_to: enquiry.email,
-        subject: "New stay enquiry · " + enquiry.name,
-        text: message,
+        subject: hostEmail.subject,
+        text: hostEmail.text,
+        html: hostEmail.html,
       }),
+      signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok) return json("We could not send your enquiry. Please try Airbnb or contact the host there.", 502);
-    return NextResponse.json(
-      { ok: true },
-      { status: 200, headers: { "Cache-Control": "no-store" } },
+
+    if (!providerRes.ok) {
+      console.error("[enquiries] provider_rejected", {
+        ref: referenceId,
+        providerStatus: providerRes.status,
+      });
+      return jsonResponse(
+        {
+          ok: false,
+          code: "provider_error",
+          message:
+            "We could not hand your enquiry to the email service just now. Please try again shortly or message the host on Airbnb.",
+        },
+        502,
+      );
+    }
+
+    recentSignatures.set(signature, now + DUPLICATE_TTL_MS);
+
+    // Optional guest acknowledgement ONLY when explicitly enabled AND host mail accepted
+    let ackAccepted = false;
+    if (process.env.ENQUIRY_SEND_ACK === "true") {
+      try {
+        const ackEmail = buildGuestAckEmail(enquiry, referenceId);
+        const ackRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: sender,
+            to: [enquiry.email],
+            subject: ackEmail.subject,
+            text: ackEmail.text,
+            html: ackEmail.html,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        ackAccepted = ackRes.ok;
+      } catch {
+        ackAccepted = false;
+      }
+    }
+
+    console.info("[enquiries] accepted_by_provider", {
+      ref: referenceId,
+      ackAccepted,
+    });
+
+    return jsonResponse(
+      {
+        ok: true,
+        code: "accepted",
+        referenceId,
+        ackAccepted,
+        message:
+          "Your enquiry has been accepted by the email delivery service for forwarding to the host. It is not a confirmed reservation.",
+      },
+      200,
     );
   } catch {
-    return json("We could not send your enquiry. Please try Airbnb or contact the host there.", 502);
+    console.error("[enquiries] network_or_timeout", { ref: referenceId });
+    return jsonResponse(
+      {
+        ok: false,
+        code: "provider_timeout",
+        message:
+          "The email service did not respond in time. Please retry or message the host on Airbnb.",
+      },
+      502,
+    );
   }
 }

@@ -1,0 +1,162 @@
+/*
+ * Manishree Residency — Phase 09 Styles
+ * Contact pathways, inline accessible validation, submission states,
+ * and refined multi-column global footer.
+ */
+
+/* ---- Contact Form Field-Level Validation ---- */
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: var(--mr-error);
+  background: #fff9f8;
+}
+
+.form-field-error {
+  display: block;
+  margin-top: 4px;
+  color: var(--mr-error);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.consent-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-feedback.is-error {
+  border-left: 2px solid var(--mr-error);
+  background: var(--mr-error-bg);
+  color: var(--mr-error);
+}
+
+.form-feedback.is-limited {
+  border-left: 2px solid var(--mr-warning);
+  background: #faf3e5;
+  color: #6b4714;
+}
+
+.form-feedback.is-configuration {
+  border-left: 2px solid var(--mr-terracotta);
+  background: var(--mr-ivory-deep);
+  color: var(--mr-espresso);
+}
+
+.form-reference-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-ivory);
+  color: var(--mr-espresso);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.contact-option-mark {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mr-border-strong);
+  border-radius: 50%;
+  color: var(--mr-terracotta-deep);
+  background: var(--mr-cream);
+}
+
+.contact-location-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: 32px;
+  padding: 20px 24px;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-cream);
+}
+
+.contact-location-strip p {
+  max-width: 60ch;
+  margin: 4px 0 0;
+  color: var(--mr-ink-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.contact-meta-note {
+  margin-top: 12px;
+  color: var(--mr-ink-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.contact-char-count {
+  margin-left: auto;
+  color: var(--mr-ink-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.form-field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---- Refined Global Footer Extras ---- */
+.footer-location-link {
+  display: inline;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--mr-peach-soft);
+  font-size: 12px;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-location-link svg {
+  display: inline;
+  margin-left: 3px;
+  vertical-align: -2px;
+}
+
+.footer-location-link:hover {
+  color: var(--mr-cream);
+}
+
+.footer-independent-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 251, 246, 0.68);
+}
+
+/* ---- Contact responsive guards ---- */
+@media (max-width: 640px) {
+  .contact-location-strip {
+    padding: 18px;
+  }
+  .contact-location-strip .home-cta-dark {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    transition: none !important;
+  }
+}

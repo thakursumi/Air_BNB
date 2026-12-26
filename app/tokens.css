@@ -1,0 +1,251 @@
+/*
+ * Manishree Residency — Master Design System Tokens (Phase 01)
+ * Visual Direction: "Quiet luxury, modern Indian hospitality and the warmth of a private home."
+ * Single source of truth for CSS custom properties, Tailwind v4 @theme bindings, and shadcn/ui tokens.
+ * All primary text/surface pairings are verified against WCAG 2.1 AA (4.5:1 normal / 3:1 large).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- 1. Surface & Brand Color Primitives ---- */
+  --mr-ivory: #f8f0e7;
+  --mr-ivory-deep: #f0e4d6;
+  --mr-cream: #fffbf6;
+  --mr-paper: #fffdf9;
+  --mr-champagne: #f2dacb;
+  --mr-peach: #e7c6af;
+  --mr-peach-soft: #f6e3d3;
+
+  --mr-terracotta: #a55331;        /* 4.79:1 on ivory, 5.25:1 on cream, 4.04:1 AA-Large on champagne */
+  --mr-terracotta-warm: #c87950;   /* Decorative borders, rules, large icons only (never body text) */
+  --mr-terracotta-deep: #924326;   /* 6.10:1 on ivory, 6.68:1 on cream, 5.13:1 on champagne */
+  --mr-terracotta-hover: #7c381f;
+
+  --mr-olive: #525b44;             /* 6.94:1 with cream text */
+  --mr-olive-muted: #777f68;       /* Decorative use only */
+  --mr-gold: #825f31;              /* 5.13:1 on ivory — accessible brass tone */
+  --mr-gold-decorative: #b99360;   /* Decorative lines/rules only */
+
+  --mr-espresso: #2c1f1b;          /* 14.11:1 on ivory, 15.45:1 on cream */
+  --mr-espresso-soft: #3f2d27;
+  --mr-ink-secondary: #594b42;     /* 7.41:1 on ivory, 6.24:1 on champagne */
+  --mr-ink-muted: #665344;         /* 6.45:1 on ivory, 5.43:1 on champagne */
+  --mr-placeholder: #756559;       /* 5.49:1 on paper */
+  --mr-cream-muted: #d9cbc0;       /* 10.05:1 on espresso */
+
+  /* ---- 2. Borders & Overlays ---- */
+  --mr-border-subtle: rgba(44, 31, 27, 0.10);
+  --mr-border: rgba(44, 31, 27, 0.18);
+  --mr-border-strong: rgba(44, 31, 27, 0.30);
+  --mr-border-inverse: rgba(255, 251, 246, 0.22);
+  --mr-border-inverse-strong: rgba(255, 251, 246, 0.48);
+
+  --mr-overlay-veil-light: linear-gradient(0deg, rgba(44, 31, 27, 0.72), rgba(44, 31, 27, 0.08) 62%, transparent);
+  --mr-overlay-veil-strong: linear-gradient(0deg, rgba(29, 20, 17, 0.86), rgba(29, 20, 17, 0.42) 55%, rgba(29, 20, 17, 0.18));
+  --mr-overlay-scrim: rgba(27, 20, 17, 0.92);
+
+  /* ---- 3. Semantic States ---- */
+  --mr-success: #2f5a38;
+  --mr-success-bg: #ecf3ed;
+  --mr-success-border: rgba(47, 90, 56, 0.32);
+
+  --mr-error: #8c2d23;
+  --mr-error-bg: #faeeeb;
+  --mr-error-border: rgba(140, 45, 35, 0.34);
+
+  --mr-warning: #7d5212;
+  --mr-warning-bg: #faf2e3;
+  --mr-warning-border: rgba(125, 82, 18, 0.32);
+
+  --mr-focus-ring: #924326;
+
+  /* ---- 4. Typography ---- */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "DM Sans", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+
+  --text-hero: clamp(3.15rem, 7.2vw, 6.75rem);      /* 50.4px -> 108px */
+  --text-display: clamp(2.5rem, 5.2vw, 4.75rem);    /* 40px -> 76px */
+  --text-h1: clamp(2.65rem, 5.8vw, 5.5rem);         /* 42.4px -> 88px */
+  --text-h2: clamp(2.125rem, 4.2vw, 3.75rem);       /* 34px -> 60px */
+  --text-h3: clamp(1.375rem, 2.2vw, 2rem);          /* 22px -> 32px */
+  --text-body-lg: clamp(1rem, 1.15vw, 1.125rem);    /* 16px -> 18px */
+  --text-body: 0.9375rem;                           /* 15px */
+  --text-body-sm: 0.875rem;                         /* 14px */
+  --text-ui: 0.8125rem;                             /* 13px */
+  --text-caption: 0.75rem;                          /* 12px */
+  --text-eyebrow: 0.6875rem;                        /* 11px — accessible floor for uppercase tracked metadata */
+
+  --leading-hero: 0.92;
+  --leading-display: 0.98;
+  --leading-heading: 1.12;
+  --leading-body: 1.72;
+  --leading-ui: 1.35;
+
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.025em;
+  --tracking-body: 0;
+  --tracking-button: 0.08em;
+  --tracking-eyebrow: 0.16em;
+
+  /* ---- 5. Spacing, Containers & Layout ---- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  --space-section-sm: clamp(3.5rem, 6vw, 5.5rem);
+  --space-section: clamp(4.5rem, 8.5vw, 8.5rem);
+  --space-section-lg: clamp(5.5rem, 11vw, 10.5rem);
+
+  --container-prose: 48rem;   /* 768px */
+  --container-md: 64rem;      /* 1024px */
+  --container-lg: 80rem;      /* 1280px */
+  --container-xl: 90rem;      /* 1440px */
+  --container-max: 100rem;    /* 1600px */
+
+  --page-pad: clamp(1.375rem, 6vw, 6.5rem);
+  --header-height: 88px;
+
+  /* ---- 6. Radii (Architectural Quiet Luxury) ---- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 9999px;
+
+  /* ---- 7. Aspect Ratios ---- */
+  --ratio-hero-portrait: 4 / 5;
+  --ratio-editorial: 3 / 4;
+  --ratio-card: 4 / 3;
+  --ratio-landscape: 3 / 2;
+  --ratio-panorama: 21 / 9;
+  --ratio-square: 1 / 1;
+
+  /* ---- 8. Elevation / Shadows ---- */
+  --shadow-none: none;
+  --shadow-subtle: 0 4px 18px rgba(44, 31, 27, 0.045);
+  --shadow-card: 0 12px 34px rgba(44, 31, 27, 0.065);
+  --shadow-elevated: 0 22px 54px rgba(44, 31, 27, 0.11);
+  --shadow-floating: 0 10px 30px rgba(44, 31, 27, 0.14);
+
+  /* ---- 9. Z-Index Hierarchy ---- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky-cta: 40;
+  --z-drawer: 49;
+  --z-header: 50;
+  --z-popover: 60;
+  --z-modal: 100;
+  --z-toast: 120;
+  --z-skip: 200;
+
+  /* ---- 10. Motion Tokens ---- */
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+  --duration-editorial: 720ms;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.2, 0.65, 0.25, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- 11. Legacy Variable Aliases (Preserves existing stylesheet compatibility) ---- */
+  --ivory: var(--mr-ivory);
+  --ivory-deep: var(--mr-ivory-deep);
+  --cream: var(--mr-cream);
+  --champagne: var(--mr-champagne);
+  --peach: var(--mr-peach);
+  --terracotta: var(--mr-terracotta);
+  --terracotta-deep: var(--mr-terracotta-deep);
+  --taupe: var(--mr-ink-muted);
+  --espresso: var(--mr-espresso);
+  --olive: var(--mr-olive);
+  --gold: var(--mr-gold);
+  --ink-soft: var(--mr-ink-secondary);
+  --rule: var(--mr-border);
+  --serif: var(--font-display);
+  --sans: var(--font-body);
+
+  /* ---- 12. shadcn/ui & Radix Semantic Mapping ---- */
+  --background: var(--mr-ivory);
+  --foreground: var(--mr-espresso);
+  --card: var(--mr-cream);
+  --card-foreground: var(--mr-espresso);
+  --popover: var(--mr-cream);
+  --popover-foreground: var(--mr-espresso);
+  --primary: var(--mr-espresso);
+  --primary-foreground: var(--mr-cream);
+  --secondary: var(--mr-champagne);
+  --secondary-foreground: var(--mr-espresso);
+  --muted: var(--mr-ivory-deep);
+  --muted-foreground: var(--mr-ink-muted);
+  --accent: var(--mr-terracotta-deep);
+  --accent-foreground: #fffaf5;
+  --destructive: var(--mr-error);
+  --destructive-foreground: #fffaf5;
+  --border: var(--mr-border);
+  --input: var(--mr-border-strong);
+  --ring: var(--mr-focus-ring);
+  --radius: var(--radius-none);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ivory: var(--mr-ivory);
+  --color-ivory-deep: var(--mr-ivory-deep);
+  --color-cream: var(--mr-cream);
+  --color-paper: var(--mr-paper);
+  --color-champagne: var(--mr-champagne);
+  --color-peach: var(--mr-peach);
+  --color-peach-soft: var(--mr-peach-soft);
+  --color-terracotta: var(--mr-terracotta);
+  --color-terracotta-warm: var(--mr-terracotta-warm);
+  --color-terracotta-deep: var(--mr-terracotta-deep);
+  --color-olive: var(--mr-olive);
+  --color-gold: var(--mr-gold);
+  --color-espresso: var(--mr-espresso);
+  --color-ink-secondary: var(--mr-ink-secondary);
+  --color-ink-muted: var(--mr-ink-muted);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+
+  --radius-none: var(--radius-none);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-floating: var(--shadow-floating);
+}
